@@ -121,3 +121,76 @@
 * ¿Como se pueden reconstruir los discos perdidos?
   + Aplique XOR a los bloques restantes
 ### RAID 6
+* Striping a nivel de bloqueo
+* Pariedad doblemente distribuida
+* Tolerancia de fallos hasta fallo de discos
+### RAID 10
+* Referido normalmente como RAID 1+0, Franjas de espejo
+* Mirroring y Striping
+* Los datos se escriben en franjas a lo largo del disco
+* Los discos primarios son espejados en los secundarios
+* Minimo de 4 discos
+* Excelente redundancia y redundancia
+* La mejor opcion para aplicaciones criticas
+## Archivos de Sistema
+* Se hablo ya de almacenaje externo desde el punto de vista de hardware
+* Desde ahora, se pensara en discos como una secuencia linear de bloques que soportan 2 clases de operaciones
+  + Leer bloque K
+  + Escribir sobre bloque K
+* Como cualquier otro recurso de la computadora, el sistema operativo provee una representación abstracta: Archivos
+* Los archivos son unidades logicas de informacion creadas por procesos
+* Un disco puede contener miles de ellos, cada uno independiente del otro
+* La información en archivos debe ser persistente, osea, que no sea afectada por el proceso de creacion o terminacion
+* La parte del sistema operativo encargada de los archivos se conoce como el Sistema de Archivos
+* Hay diversos tipos
+* Los programadores usan un API para interactuar con el sistema de archivos
+### Requerimientos
+* Persistencia
+* Velocidad
+* Tamaño
+* Habilidad de compartir
+* Proteccion
+* Facilidad de uso
+* Acceso aleatorio
+### Terminología
+* Disco: almacenamiento permanente
+* Sector/Bloque: La mas pequeña unidad escribible por un disco FS(File System, sistema de archivos). El Bloque de FS siempre es del mismo tamaño que el el tamaño del bloque del disco. O mas grande
+* Particion: Subconjunto de bloques
+* Volumen: Nombre de conjunto de bloques. Discos de particion inicializados por el FS
+* Superbloque: Donde el FS mantiene su informacion critica
+## Archivos 
+* Un archivo es un mecanismo de abstraccion.
+  + Provee una forma de almacenar informacion en un disco para leerla luego
+  + Escuda al usuario de detalles de como y donde se guarda la informacion y de como funciona el disco
+### Hay 3 formas principales para estructurar un archivo
+### Secuencia de Bytes
+* Al sistema operativo no le importa y no conoce que hay en el archivo, el solo ve bytes
+* Unix y windows usan este metodo
+* Provee flexibilidad maxima. El sistema operativo no ayuda pero tampoco estorba
+* Usualmente se les llama Archivos Planos
+### Registros de tamaño fijo
+* Un archivo es una secuencia de registros de tamaño fijo, cada uno con una estructura interna
+* La operaciones de lectura retorna un registro completo y las operaciones de esctritura sobreescriben o añaden registros
+* Usado en sistemas operativos principales y de mediano rango
+### Arbol de registros
+* Un archivo consiste en un arbol de registros no necesariamente del mismo tamaño. Todos con su espacio clave
+* Los arboles son ordenados por su espacio clave para permitir la busqueda rapida de una alguna clave en particular
+* La operacion basica no es obtener el siguiente registro, si no obtener uno en especifico
+## Tipos de Archivo
+* Archivos regulares: Contienen la informacion del usuario
+* Directorios: Archivos de sistema encargados de mantener la estructura en el sistema de archivos
+* Archivos especiales de caracteres: relacionados con el I/O y usados para modelar dispositivos tales como impresoras, terminales y redes
+* Archivos de bloque: Usados para modelar discos
+* Archivos binarios: Programas ejecutables
+* Archivos de Archivador: Librerias modulares
+## Acceso a Archivos
+### Acceso secuencial
+* Brindado en los primeros sistemas operativos
+* Un proceso solo podia leer todos los bytes en orden, empezando en el principio, pero no podia saltar alrededor y leer tan seguido como se necesitaba
+* Se usaba cuando la memoria era de cinta magnética
+### Archivo de acceso aleatorio
+* Introducido con el uso de discos
+* Permitia leer los bytes de los registros fuera de orden o accesarlos mediante una clave (key)
+* Escencial para muchas aplicaciones, como en bases de datos por ejemplo
+## Directorios
+* 
