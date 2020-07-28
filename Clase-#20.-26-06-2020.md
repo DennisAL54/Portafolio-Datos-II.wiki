@@ -193,4 +193,24 @@
 * Permitia leer los bytes de los registros fuera de orden o accesarlos mediante una clave (key)
 * Escencial para muchas aplicaciones, como en bases de datos por ejemplo
 ## Directorios
-* 
+* Archivos especiales usados para mantener registro de archivos
+* La forma mas sencilla de un sistema de directorio es tener un directorio para todos los archivos
+* Tener todos los archivos en un directorio no era util para aplicaciones generales
+* Un sistema de directorios jerarquicos (Arbol de directores) permite tener cuantos directorios se necesiten ordenados de una manera accesible
+## Implementacion de Sistema de Archivos
+### Ordenamiento
+* Los archivos de sistema se almacenan en discos
+* El sector cero del disco es llamado Registro Maestro de Inicio (MBR, Master Boot Record) y es usado para iniciar la computadora
+* Al final del MBR hay una tabla de particion
+### Archivos
+* Como mantener registro de cuales bloques van con cuales archivos?
+* Colocacion Contigua: Todos los bloques de un archivo esta colocados fisicamente al lado del otro
+* Colocacion de lista enlazada: Mantiene cada archivo como una lista enlazada de bloques de disco
+* i-Nodes (nodo-indice): Asocia cada archivo con una estructura de datos que lista los atributos y direcciones de disco en el bloque del archivo
+* La principal ventaja de esta aproximacion es que el I-node debe estar en memoria solo cuando el archivo correspondiente es abierto
+### Inodos
+* 15 punteros
+  + 12 punteros a bloques de datos
+  + Treceabo: bloque indirecto, bloque que contiene punteros a bloques de datos
+  + Catorceabo: bloques de datos doblemente indirectos (128 punteros)
+  + Quinceabo: bloques de datos triplemente indirectos
